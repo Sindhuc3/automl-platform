@@ -1,0 +1,6 @@
+# Extra algorithms and explanations. Optional: the app skips any that are missing.
+# Install one at a time; some may not support the newest Python yet.
+xgboost
+lightgbm
+catboost
+shap

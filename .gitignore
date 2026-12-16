@@ -1,0 +1,22 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+!**/.env.example
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+# JavaScript
+node_modules/
+dist/
+# Local runtime data
+backend/storage/
+backend/uploads/
+backend/artifacts/
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,182 @@
+"""Near-default configurations used by Module 5 screening.
+
+M5 is a screening stage. These values are intentionally bounded; broad
+hyperparameter optimization belongs to Module 6.
+"""
+
+RANDOM_SEED = 42
+
+CLASSIFICATION_DEFAULTS = {
+    "logistic_regression": {"max_iter": 1000, "solver": "lbfgs"},
+    "naive_bayes": {},
+    "decision_tree": {"random_state": RANDOM_SEED},
+    "random_forest": {"n_estimators": 250, "min_samples_leaf": 2, "random_state": RANDOM_SEED, "n_jobs": 1},
+    "extra_trees": {"n_estimators": 250, "min_samples_leaf": 2, "random_state": RANDOM_SEED, "n_jobs": 1},
+    "gradient_boosting": {"random_state": RANDOM_SEED, "subsample": 0.8},
+    "hist_gradient_boosting": {
+        "learning_rate": 0.06, "max_iter": 300, "max_leaf_nodes": 15,
+        "min_samples_leaf": 10, "l2_regularization": 1.0, "random_state": RANDOM_SEED,
+    },
+    "voting_ensemble": {"n_estimators": 200, "random_state": RANDOM_SEED},
+    "xgboost": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 3,
+        "reg_lambda": 2.0,
+        "random_state": RANDOM_SEED,
+        "n_jobs": 1,
+        "tree_method": "hist",
+        "verbosity": 0,
+    },
+    "lightgbm": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 10,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "random_state": RANDOM_SEED,
+        "n_jobs": 1,
+        "verbosity": -1,
+    },
+    "catboost": {
+        "iterations": 400,
+        "depth": 6,
+        "learning_rate": 0.05,
+        "random_seed": RANDOM_SEED,
+        "verbose": False,
+        "thread_count": 1,
+    },
+    "svm": {"kernel": "rbf", "probability": False},
+    "knn": {"n_neighbors": 5},
+}
+
+REGRESSION_DEFAULTS = {
+    "linear_regression": {},
+    "ridge": {"alpha": 1.0},
+    "lasso": {"alpha": 1.0, "max_iter": 5000},
+    "elastic_net": {"alpha": 1.0, "l1_ratio": 0.5, "max_iter": 5000},
+    "decision_tree": {"random_state": RANDOM_SEED},
+    "random_forest": {"n_estimators": 250, "min_samples_leaf": 2, "random_state": RANDOM_SEED, "n_jobs": 1},
+    "extra_trees": {"n_estimators": 250, "min_samples_leaf": 2, "random_state": RANDOM_SEED, "n_jobs": 1},
+    "gradient_boosting": {"random_state": RANDOM_SEED, "subsample": 0.8},
+    "hist_gradient_boosting": {
+        "learning_rate": 0.06, "max_iter": 300, "max_leaf_nodes": 15,
+        "min_samples_leaf": 10, "l2_regularization": 1.0, "random_state": RANDOM_SEED,
+    },
+    "voting_ensemble": {"n_estimators": 200, "random_state": RANDOM_SEED},
+    "xgboost": {
+        "n_estimators": 300,
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "min_child_weight": 3,
+        "reg_lambda": 2.0,
+        "random_state": RANDOM_SEED,
+        "n_jobs": 1,
+        "tree_method": "hist",
+        "verbosity": 0,
+    },
+    "lightgbm": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "num_leaves": 15,
+        "min_child_samples": 10,
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "colsample_bytree": 0.8,
+        "reg_lambda": 1.0,
+        "random_state": RANDOM_SEED,
+        "n_jobs": 1,
+        "verbosity": -1,
+    },
+    "catboost": {
+        "iterations": 400,
+        "depth": 6,
+        "learning_rate": 0.05,
+        "random_seed": RANDOM_SEED,
+        "verbose": False,
+        "thread_count": 1,
+    },
+    "svr": {"kernel": "rbf"},
+    "knn": {"n_neighbors": 5},
+}
+
+# M6 consumes these as candidate search spaces. Values are deliberately
+# represented as simple JSON-friendly lists/ranges rather than sklearn
+# distributions so they can later be serialized into run manifests.
+SEARCH_SPACES = {
+    "logistic_regression": {"C": [0.001, 0.01, 0.1, 0.3, 1.0, 3.0, 10.0, 100.0]},
+    "naive_bayes": {"var_smoothing": [1e-11, 1e-10, 1e-9, 1e-8, 1e-7, 1e-6]},
+    "decision_tree": {"max_depth": [None, 3, 4, 5, 7, 10, 15, 20], "min_samples_leaf": [1, 2, 3, 5, 10, 20]},
+    "random_forest": {
+        "n_estimators": [150, 250, 400],
+        "max_depth": [None, 6, 8, 12, 16, 24],
+        "min_samples_leaf": [1, 2, 3, 5, 8],
+        "max_features": ["sqrt", 0.3, 0.5, 0.7, 1.0],
+    },
+    "extra_trees": {
+        "n_estimators": [150, 250, 400],
+        "max_depth": [None, 8, 12, 16, 24],
+        "min_samples_leaf": [1, 2, 3, 5, 8],
+        "max_features": ["sqrt", 0.3, 0.5, 0.7, 1.0],
+    },
+    "gradient_boosting": {
+        "n_estimators": [100, 150, 250, 350],
+        "learning_rate": [0.03, 0.05, 0.08, 0.1],
+        "max_depth": [2, 3, 4, 5],
+        "subsample": [0.6, 0.8, 1.0],
+        "min_samples_leaf": [1, 3, 5, 10],
+        "max_features": [None, "sqrt", 0.5],
+    },
+    "hist_gradient_boosting": {
+        "learning_rate": [0.02, 0.03, 0.05, 0.08, 0.12],
+        "max_iter": [150, 250, 400, 600],
+        "max_leaf_nodes": [7, 15, 31, 63],
+        "min_samples_leaf": [5, 10, 20, 40],
+        "l2_regularization": [0.0, 0.1, 1.0, 5.0, 20.0],
+        "max_depth": [None, 3, 5, 8],
+    },
+    "voting_ensemble": {"n_estimators": [150, 250]},
+    "xgboost": {
+        "n_estimators": [150, 300, 500, 800],
+        "learning_rate": [0.02, 0.03, 0.05, 0.08],
+        "max_depth": [3, 4, 5, 6, 8],
+        "subsample": [0.6, 0.8, 1.0],
+        "colsample_bytree": [0.5, 0.7, 0.9, 1.0],
+        "min_child_weight": [1, 3, 5, 10],
+        "reg_lambda": [0.5, 1.0, 3.0, 10.0],
+    },
+    "lightgbm": {
+        "n_estimators": [150, 300, 500, 800],
+        "learning_rate": [0.02, 0.03, 0.05, 0.08],
+        "num_leaves": [7, 15, 31, 63],
+        "min_child_samples": [5, 10, 20, 40],
+        "subsample": [0.6, 0.8, 1.0],
+        "colsample_bytree": [0.5, 0.7, 0.9, 1.0],
+        "reg_lambda": [0.0, 1.0, 5.0, 20.0],
+    },
+    "catboost": {
+        "iterations": [200, 400, 700],
+        "learning_rate": [0.03, 0.05, 0.08],
+        "depth": [4, 5, 6, 8],
+        "l2_leaf_reg": [1.0, 3.0, 7.0, 15.0],
+    },
+    "svm": {"C": [0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0], "gamma": ["scale", 0.003, 0.01, 0.03, 0.1, 0.3]},
+    "knn": {"n_neighbors": [3, 5, 7, 9, 11, 15, 21, 31], "weights": ["uniform", "distance"], "p": [1, 2]},
+    "linear_regression": {},
+    "ridge": {"alpha": [0.001, 0.01, 0.1, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0]},
+    "lasso": {"alpha": [0.0001, 0.001, 0.01, 0.03, 0.1, 0.3, 1.0, 10.0]},
+    "elastic_net": {"alpha": [0.0005, 0.001, 0.01, 0.03, 0.1, 0.3, 1.0], "l1_ratio": [0.1, 0.3, 0.5, 0.7, 0.9]},
+    "svr": {
+        "C": [0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0],
+        "gamma": ["scale", 0.003, 0.01, 0.03, 0.1, 0.3],
+        "epsilon": [0.01, 0.05, 0.1, 0.2, 0.5],
+    },
+}
