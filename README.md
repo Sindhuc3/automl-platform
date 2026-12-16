@@ -1,32 +1,115 @@
 # AutoML Studio
 
-MCA capstone: Explainable AutoML for tabular datasets.
+### Explainable Automated Machine Learning Platform
 
-## Structure
+AutoML Studio is a web-based platform designed to simplify machine learning for tabular datasets. It automates the major stages of the machine learning workflow, allowing users to build predictive models without manually implementing each step.
 
-- `backend/app/` — FastAPI application, authentication, dataset ingestion, preprocessing, feature engineering, model search, training, explanation and prediction.
-- `backend/tests/` — maintained Python automated tests (keep these).
-- `backend/requirements.txt` — core Python dependencies.
-- `backend/requirements-dev.txt` — development/test dependencies.
-- `backend/requirements-optional.txt` — optional ML/explainability dependencies.
-- `backend/.env.example` — example settings; copy to `backend/.env` and set secure values locally.
-- `frontend/src/` — React/Vite application and styling.
-- `frontend/tests/` — maintained JavaScript logic tests (keep these).
-- `sample_data/Titanic-Dataset.csv` — sample dataset for manual testing.
+Users can upload datasets, explore their data, perform automated preprocessing, select machine learning algorithms, optimize model hyperparameters, train models, and evaluate results through an intuitive interface.
 
-## Start locally (Windows PowerShell)
+## Features
 
-Backend: create/activate a Python virtual environment, install `backend/requirements.txt` and optionally `backend/requirements-dev.txt`, configure `backend/.env`, start MongoDB, then from `backend` run `python -m uvicorn app.main:app --reload`.
+- **Dataset Upload:** Upload CSV files for machine learning analysis.
+- **Data Profiling:** Analyze dataset structure, data types, missing values, and statistical information.
+- **Automated Preprocessing:** Handle missing values, categorical variables, and data preparation.
+- **Feature Engineering:** Select and transform relevant features to improve model performance.
+- **Algorithm Selection:** Evaluate multiple machine learning algorithms and identify suitable models.
+- **Hyperparameter Optimization:** Automatically search for effective model configurations.
+- **Model Training:** Train machine learning models using selected configurations.
+- **Model Evaluation:** Evaluate model performance using appropriate metrics.
+- **Explainable AI:** Gain insights into model behavior and predictions.
+- **Prediction:** Generate predictions using trained models.
+- **Pipeline Inspection:** Explore the different stages of the automated machine learning workflow.
 
-Frontend: from `frontend`, run `npm ci` and `npm run dev`.
+## Technology Stack
 
-## Tests
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Python, FastAPI |
+| Machine Learning | Scikit-learn, XGBoost, LightGBM, CatBoost |
+| Database | MongoDB |
 
-From `backend`: `python -m pytest -q` (requires development dependencies).
-From `frontend`: `npm test` and `npm run build`.
+## Project Structure
 
-## Cleanup note
+```text
+AutoML_Studio/
+│
+├── backend/
+│   ├── app/                  # Backend application
+│   ├── requirements.txt      # Python dependencies
+│   ├── requirements-dev.txt
+│   └── requirements-optional.txt
+│
+├── frontend/
+│   ├── src/                  # React frontend
+│   └── package.json
+│
+├── .gitignore
+└── README.md
+```
 
-Historical `backups/` and `verification/` directories were excluded from this distribution. Those contained previous source copies and one-off reports/logs; application source and maintained automated tests were preserved. The Titanic CSV was moved into `sample_data/`. No source-code functionality was intentionally changed.
+## Getting Started
 
-This ZIP does not include your existing Windows MongoDB records, uploaded datasets, stored model artifacts or local secrets. Preserve those when applying updates. The original `AutoML_Studio_Verified2.zip` remains unchanged as a rollback archive.
+### Prerequisites
+
+- Python 3.12
+- Node.js and npm
+- MongoDB
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Sindhuc3/automl-platform.git
+cd automl-platform
+```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create and activate a virtual environment:
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure the environment variables using the provided `.env.example` file. Create a `.env` file and update the required settings.
+
+Ensure MongoDB is running.
+
+Start the backend server:
+
+```bash
+python -m uvicorn app.main:app --reload
+```
+
+Backend URL: `http://127.0.0.1:8000`
+
+### 3. Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+
+Start the frontend development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in the terminal to access AutoML Studio.
